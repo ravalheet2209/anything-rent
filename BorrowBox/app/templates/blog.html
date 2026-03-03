@@ -1,0 +1,247 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+    <main class="page-main">
+      <div class="section-banner">
+       <div class="section-banner__bg" 
+      style="background-image: url('{% static 'img/bg-banner-article.jpg' %}');">
+
+                                        
+          <div class="uk-container uk-text-center">
+            <div class="section-banner__content dark">
+              <div class="section-banner__title">Full Blog Post</div>
+              <div class="section-banner__breadcrumb">
+                <ul class="uk-breadcrumb">
+                  <li><a href="#">Home</a></li>
+                  <li> <a href="page-blog-grid.html">Latest News</a></li>
+                  <li><span>Full Blog Post</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="page-content">
+        <div class="uk-section-large uk-container">
+          <div class="uk-grid uk-grid-medium" data-uk-grid>
+            <div class="uk-width-2-3@m">
+              <article class="article-full">
+                <div class="article-full__image"><a href="https://pro-theme.com/page-blog-article.html"><img src="{% static 'assets/img/img-article-full-1.jpg' %}" alt="img-article"></a>
+                  <div class="article-full__date"><span>26</span><span>sep</span></div>
+                </div>
+                <h3 class="article-full__title">Aorem Ipsum Dolor Emet Hipisicing Elit Usmod</h3>
+                <div class="article-full__info">
+                  <div class="article-full__author"><i class="icon-user"></i><a href="page-blog-article.html">Admin</a></div>
+                  <div class="article-full__category"><i class="icon-folder-alt"></i><a href="page-blog-article.html">Rent Buy Sell</a></div>
+                  <div class="article-full__comments"><i class="icon-bubbles"></i><a href="https://pro-theme.com/page-blog-article.html#article-reviews" data-uk-scroll="offset: 120">43 Comments</a></div>
+                </div>
+                <div class="article-full__content">
+                  <p>Magna aliqua umt enimd mini venia quis ulamco aliquip commodo cons equat duis aute irue derit lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incid idunt ut labore et dolore magna aliqua sed ullamco laboris. Lorem ipsum dolor sit amet cons ectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud.</p>
+                  <p>Exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt.</p>
+                  <h3>Aorem Ipsum Dolor Emet Hipisicing Elit Usmod</h3>
+                  <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architec beatae vitae dicta sunt explicabo.</p>
+                  <div class="uk-grid uk-grid-medium uk-child-width-1-2@s uk-margin-medium" data-uk-grid data-uk-lightbox>
+                    <div><a href="assets/img/img-article-gallery-1.jpg"><img class="uk-border-rounded uk-width-1-1" src="{% static 'assets/img/img-article-gallery-1.jpg' %}" alt="gallery"></a></div>
+                    <div><a href="assets/img/img-article-gallery-2.jpg"><img class="uk-border-rounded uk-width-1-1" src="{% static 'assets/img/img-article-gallery-2.jpg' %}" alt="gallery"></a></div>
+                  </div>
+                  <h3>The Magic Of World’s Best Places</h3>
+                  <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia conseq untur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est qui dolorem ipsum quia dolor sit amet consectetur adipisci velit.</p>
+                  <blockquote>
+                    <p>It was indeed very good and fantastic to dine here and stay. The atmosphere was electrifying. Prices were also very reasonable, service was awesome!</p>
+                    <div class="user"> <strong>Donald H. James</strong><span>Car Owner Repair</span></div>
+                  </blockquote>
+                  <p>Laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+                </div>
+                <div class="article-full__bottom" id="article-bottom">
+                  <div class="article-full__tags">
+                    <ul class="tags-list">
+                      <li><a href="#!">Food & Drink</a></li>
+                      <li> <a href="#!">Life Style</a></li>
+                      <li><a href="#!">Travel</a></li>
+                    </ul>
+                  </div>
+                  <div class="article-full__share"><a class="share-link" href="#!"><i class="icon-share"></i><span>Share This</span></a></div>
+                </div>
+                <div class="section-article-reviews" id="article-reviews">
+                  <div class="section-title">
+                    <div class="uk-h2">Post Comments</div>
+                  </div>
+                  <div class="uk-comment">
+                    <div class="uk-comment-header">
+                      <div class="uk-grid-medium uk-flex-middle" data-uk-grid>
+                        <div class="uk-width-auto"><img class="uk-comment-avatar" src="{% static 'assets/img/avatar-1.png' %}" width="60" height="60" alt></div>
+                        <div class="uk-width-expand">
+                          <div data-uk-grid>
+                            <div>
+                              <h4 class="uk-comment-title uk-margin-small-bottom">Linus William</h4>
+                              <div class="uk-comment-meta">1 day Ago</div>
+                            </div>
+                            <div>
+                              <ul class="stars-list">
+                                <li><i class="far fa-star"></i></li>
+                                <li><i class="far fa-star"></i></li>
+                                <li><i class="far fa-star"></i></li>
+                                <li><i class="far fa-star"></i></li>
+                                <li><i class="far fa-star"></i></li>
+                              </ul>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="uk-comment-body">
+                      <p>It was indeed very good and fantastic to dine here and stay. The atmosphere electrifying. Prices was also very reasonable and service was awesome.</p>
+                    </div>
+                  </div>
+                  <div class="uk-comment">
+                    <div class="uk-comment-header">
+                      <div class="uk-grid-medium uk-flex-middle" data-uk-grid>
+                        <div class="uk-width-auto"><img class="uk-comment-avatar" src="{% static 'assets/img/avatar-2.png' %}" width="60" height="60" alt></div>
+                        <div class="uk-width-expand">
+                          <div data-uk-grid>
+                            <div>
+                              <h4 class="uk-comment-title uk-margin-small-bottom">Ameda Hilson</h4>
+                              <div class="uk-comment-meta">1 day Ago</div>
+                            </div>
+                            <div>
+                              <ul class="stars-list">
+                                <li><i class="far fa-star"></i></li>
+                                <li><i class="far fa-star"></i></li>
+                                <li><i class="far fa-star"></i></li>
+                                <li><i class="far fa-star"></i></li>
+                                <li><i class="far fa-star"></i></li>
+                              </ul>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="uk-comment-body">
+                      <p>It was indeed very good and fantastic to dine here and stay. The atmosphere electrifying. Prices was also very reasonable and service was awesome.</p>
+                    </div>
+                  </div>
+                  <div class="uk-comment">
+                    <div class="uk-comment-header">
+                      <div class="uk-grid-medium uk-flex-middle" data-uk-grid>
+                        <div class="uk-width-auto"><img class="uk-comment-avatar" src="{% static 'assets/img/avatar-1.png' %}" width="60" height="60" alt></div>
+                        <div class="uk-width-expand">
+                          <div data-uk-grid>
+                            <div>
+                              <h4 class="uk-comment-title uk-margin-small-bottom">Linus William</h4>
+                              <div class="uk-comment-meta">1 day Ago</div>
+                            </div>
+                            <div>
+                              <ul class="stars-list">
+                                <li><i class="far fa-star"></i></li>
+                                <li><i class="far fa-star"></i></li>
+                                <li><i class="far fa-star"></i></li>
+                                <li><i class="far fa-star"></i></li>
+                                <li><i class="far fa-star"></i></li>
+                              </ul>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="uk-comment-body">
+                      <p>It was indeed very good and fantastic to dine here and stay. The atmosphere electrifying. Prices was also very reasonable and service was awesome.</p>
+                    </div>
+                  </div>
+                  <div class="block-form">
+                    <div class="section-title">
+                      <div class="uk-h2">Add Review & Rate</div>
+                    </div>
+                    <div class="section-content">
+                      <form action="#!">
+                        <div class="uk-grid uk-grid-medium uk-child-width-1-1" data-uk-grid>
+                          <div><textarea class="uk-textarea" placeholder="Write your review..."></textarea></div>
+                          <div><input class="uk-input" type="text" placeholder="Your Name *"></div>
+                          <div><input class="uk-input" type="text" placeholder="Your Email *"></div>
+                          <div><label> <input class="uk-checkbox" type="checkbox" checked><span class="uk-margin-small-left">Save my name and email details for future use</span></label></div>
+                          <div><button class="uk-button uk-button-danger uk-button-large" type="submit">Send comment</button></div>
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="uk-width-1-3@m">
+              <aside class="sidebar">
+                <div class="widjet widjet-search">
+                  <h4 class="widjet__title">Search Blog</h4>
+                  <form class="uk-search uk-search-default" action="#!"><button class="uk-search-icon-flip" data-uk-search-icon type="submit"></button><input class="uk-input uk-search-input uk-form-large" type="search" placeholder="Search..."></form>
+                </div>
+                <div class="widjet widjet-category">
+                  <h4 class="widjet__title">Blog Categories</h4>
+                  <ul class="list-category list-checked">
+                    <li> <a href="page-blog-grid.html"><span>Buying Items</span><span>(87)</span></a></li>
+                    <li class="uk-active"><a href="page-blog-grid.html"><span>Selling Items</span><span>(12)</span></a></li>
+                    <li> <a href="page-blog-grid.html"><span>Renting Items</span><span>(34)</span></a></li>
+                    <li> <a href="page-blog-grid.html"><span>Promote Business</span><span>(9)</span></a></li>
+                    <li> <a href="page-blog-grid.html"><span>Worldwide Cities</span><span>(50)</span></a></li>
+                  </ul>
+                </div>
+                <div class="widjet widjet-list-articles">
+                  <h4 class="widjet__title">Our Top Articles</h4>
+                  <ul class="list-articles">
+                    <li class="list-articles-item"><a class="list-articles-item__link" href="page-blog-article.html">
+                        <div class="list-articles-item__img"><img src="{% static 'assets/img/img-article-thumb-1.jpg' %}" alt="article-thumb"></div>
+                        <div class="list-articles-item__info">
+                          <div class="list-articles-item__title">How to spend up free vacations</div>
+                          <div class="list-articles-item__category">Cars, Bikes & Trucks</div>
+                        </div>
+                      </a></li>
+                    <li class="list-articles-item"><a class="list-articles-item__link" href="page-blog-article.html">
+                        <div class="list-articles-item__img"><img src="{% static 'assets/img/img-article-thumb-2.jpg' %}" alt="article-thumb"></div>
+                        <div class="list-articles-item__info">
+                          <div class="list-articles-item__title">Welcome to quarantine free travel</div>
+                          <div class="list-articles-item__category">Drones, Cameras</div>
+                        </div>
+                      </a></li>
+                    <li class="list-articles-item"><a class="list-articles-item__link" href="page-blog-article.html">
+                        <div class="list-articles-item__img"><img src="{% static 'assets/img/img-article-thumb-3.jpg' %}" alt="article-thumb"></div>
+                        <div class="list-articles-item__info">
+                          <div class="list-articles-item__title">10 most beautiful cities for traveling</div>
+                          <div class="list-articles-item__category">Electronic Items</div>
+                        </div>
+                      </a></li>
+                  </ul>
+                </div>
+                <div class="widjet widjet-tags-cloud">
+                  <h4 class="widjet__title">Popular Tags</h4>
+                  <ul class="tags-list">
+                    <li><a href="#!">Destinations</a></li>
+                    <li> <a href="#!">Stay Safe</a></li>
+                    <li><a href="#!">Food & Drink</a></li>
+                    <li><a href="#!">Travel</a></li>
+                    <li> <a href="#!">Life Style</a></li>
+                    <li><a href="#!">Marketing</a></li>
+                    <li><a href="#!">Restaurants & Hotels</a></li>
+                  </ul>
+                </div>
+                <div class="widjet widjet-subscribe"><img src="{% static 'assets/img/img-subscribe.png' %}" alt="img-subscribe">
+                  <div class="uk-h3">Join Us & Get Listed</div>
+                  <p>Eiusmod tempor incididunt ut labore exercitation ullamco laboris.</p>
+                  <form action="#!">
+                    <div class="uk-margin-small"><input class="uk-input uk-width-1-1" type="text" placeholder="Enter your email"></div>
+                    <div class="uk-margin-small"><input class="uk-button uk-button-danger uk-width-1-1" type="submit" value="SUBSCRIBE"></div>
+                  </form>
+                </div>
+                <div class="widjet widjet-rent-item">
+                  <div class="uk-inline uk-width-1-1"><img class="uk-width-1-1" src="{% static 'assets/img/img-widjet-rent-item.jpg' %}" alt>
+                    <div class="uk-overlay-primary uk-position-cover"></div>
+                    <div class="uk-overlay uk-position-bottom uk-light">
+                      <div class="uk-h4">Rent Kitchen Items<br> For As Low As $5/Week</div><a href="page-item-listing.html">View All Details</a>
+                    </div>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+{% endblock  %}

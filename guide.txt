@@ -1,0 +1,55 @@
+✅ PUBLIC PAGES (Before Login)
+
+Home
+
+Browse Items / Item Listing
+
+Item Details
+
+Login
+
+Register
+
+Contact / Help
+
+✅ USER PAGES (After Login)
+
+User Dashboard
+
+Profile
+
+My Listed Items
+
+Add New Item
+
+My Rentals (Taken Items)
+
+Rental Requests (For My Items)
+
+Booking Details / Status
+
+Payment Page
+
+Rental History
+
+✅ ADMIN PAGES
+
+Admin Login
+
+Admin Dashboard
+
+Manage Users
+
+Manage Categories
+
+Approve / Reject Items
+
+View All Rentals
+
+View Payments / Reports
+
+🔹 OPTIONAL (Nice to Have)
+
+About
+
+FAQ / Terms

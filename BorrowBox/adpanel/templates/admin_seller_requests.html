@@ -1,0 +1,36 @@
+{% extends "base_dashboard.html" %}
+
+{% block page_title %}Seller Requests{% endblock %}
+
+{% block content %}
+
+<div class="uk-grid-small uk-child-width-1-3@m" uk-grid>
+
+{% for profile in pending_profiles %}
+<div>
+    <div class="uk-card uk-card-default uk-card-hover uk-border-rounded uk-card-body">
+
+        <h4>{{ profile.user.username }}</h4>
+        <p class="uk-text-muted">{{ profile.user.email }}</p>
+
+        <div class="uk-margin-top uk-flex uk-flex-between">
+            <a href="{% url 'adpanel:approve_seller' profile.user.id %}"
+               class="uk-button uk-button-success uk-button-small">
+               Approve
+            </a>
+
+            <a href="{% url 'adpanel:reject_seller' profile.user.id %}"
+               class="uk-button uk-button-danger uk-button-small">
+               Reject
+            </a>
+        </div>
+
+    </div>
+</div>
+{% empty %}
+<p>No pending seller requests.</p>
+{% endfor %}
+
+</div>
+
+{% endblock %}

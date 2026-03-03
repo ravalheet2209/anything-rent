@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="uk-section">
+    <div class="uk-container">
+
+        <div class="uk-card uk-card-default uk-card-body uk-border-rounded uk-text-center">
+
+            <h2>Complete Your Payment</h2>
+            <h3 class="uk-text-success">₹ {{ amount }}</h3>
+
+            <button id="rzp-button"
+                    class="uk-button uk-button-primary uk-button-large uk-border-rounded">
+                Pay Securely
+            </button>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+var options = {
+    "key": "{{ razorpay_key }}",
+    "amount": "{{ payment.amount }}",
+    "currency": "INR",
+    "name": "Anything Rent",
+    "description": "Rental Payment",
+    "order_id": "{{ payment.id }}",
+     "prefill": {
+        "name": "{{ request.user.username }}",
+        "email": "{{ request.user.email }}",
+        "contact": "{{request.user.profile.phone}}"
+    },
+    "handler": function (response){
+        window.location.href = "/payment-success/?payment_id=" + response.razorpay_payment_id;
+    },
+
+    "theme": {
+        "color": "#1e87f0"
+    }
+};
+
+var rzp1 = new Razorpay(options);
+
+document.getElementById('rzp-button').onclick = function(e){
+    rzp1.open();
+    e.preventDefault();
+}
+</script>
+
+{% endblock %}

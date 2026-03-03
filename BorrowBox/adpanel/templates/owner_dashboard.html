@@ -1,0 +1,98 @@
+{% extends "base_dashboard.html" %}
+
+{% block page_title %}Seller Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- STATS CARDS -->
+<div class="uk-grid-small uk-child-width-1-4@m uk-margin-bottom" uk-grid>
+
+    <div>
+        <div class="uk-card uk-card-primary uk-card-body uk-border-rounded">
+            <h3>{{ total_items }}</h3>
+            <p>Total Items</p>
+        </div>
+    </div>
+
+    <div>
+        <div class="uk-card uk-card-secondary uk-card-body uk-border-rounded">
+            <h3>{{ total_bookings }}</h3>
+            <p>Total Bookings</p>
+        </div>
+    </div>
+
+    <div>
+        <div class="uk-card uk-card-default uk-card-body uk-border-rounded">
+            <h3>₹ {{ total_earnings }}</h3>
+            <p>Total Earnings</p>
+        </div>
+    </div>
+
+    <div>
+        <div class="uk-card uk-card-muted uk-card-body uk-border-rounded">
+            <h3>{{ active_orders }}</h3>
+            <p>Active Orders</p>
+        </div>
+    </div>
+
+</div>
+
+<hr>
+
+<h3>Rental Orders</h3>
+
+<div class="uk-grid-small uk-child-width-1-2@m" uk-grid>
+
+{% for booking in bookings %}
+<div>
+    <div class="uk-card uk-card-default uk-card-hover uk-border-rounded">
+
+        <div class="uk-card-media-top">
+            <img src="{{ booking.item.image.url }}"
+                 style="height:220px; object-fit:cover;">
+        </div>
+
+        <div class="uk-card-body">
+
+            <h4>{{ booking.item.title }}</h4>
+
+            <p class="uk-text-muted">
+                Location: {{ booking.item.location }}
+            </p>
+
+            <hr>
+
+            <strong>Renter Details</strong>
+
+            <p>
+                👤 {{ booking.user.username }} <br>
+                📧 {{ booking.user.email }} <br>
+                📞 {{ booking.user.profile.phone|default:"N/A" }}
+            </p>
+
+            <hr>
+
+            <strong>Rental Period</strong>
+            <p>
+                {{ booking.start_date }} → {{ booking.end_date }}
+            </p>
+
+            <p>
+                💰 ₹ {{ booking.total_price }}
+            </p>
+
+            <span class="uk-label">
+                {{ booking.status|title }}
+            </span>
+
+        </div>
+
+    </div>
+</div>
+{% empty %}
+<p>No bookings yet.</p>
+{% endfor %}
+
+</div>
+
+{% endblock %}

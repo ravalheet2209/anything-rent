@@ -1,0 +1,178 @@
+{% extends 'base_dashboard.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+
+/* Page background */
+.page-main {
+    background: #f4f6f9;
+}
+
+/* Admin Card */
+.admin-card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    transition: all 0.2s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-card:hover {
+    box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+}
+
+/* Image */
+.admin-card img {
+    width: 100%;
+    height:250px;
+    object-fit: cover;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+/* Body */
+.admin-card-body {
+    padding: 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Title */
+.admin-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+/* Price */
+.admin-price {
+    font-size: 14px;
+    color: #1e87f0;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+/* Status badge */
+.status-badge {
+    font-size: 12px;
+    padding: 3px 8px;
+    border-radius: 6px;
+}
+
+/* Footer buttons */
+.admin-actions {
+    margin-top: auto;
+    display: flex;
+    gap: 8px;
+}
+
+.admin-actions a {
+    flex: 1;
+    text-align: center;
+    padding: 6px;
+    border-radius: 6px;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.edit-btn {
+    background: #eaf4ff;
+    color: #1e87f0;
+}
+
+.delete-btn {
+    background: #ffecec;
+    color: #e53935;
+}
+
+.edit-btn:hover {
+    background: #d6eaff;
+}
+
+.delete-btn:hover {
+    background: #ffd6d6;
+}
+
+</style>
+
+
+<main class="page-main">
+
+    <div class="uk-section uk-section-small">
+        <div class="uk-container">
+
+            <!-- Page Header -->
+            <div class="uk-flex uk-flex-between uk-flex-middle uk-margin-bottom">
+                <h3 class="uk-margin-remove">My Listed Items</h3>
+                <a href="/adpanel/add_item" class="uk-button uk-button-primary">
+                    + Add Item
+                </a>
+            </div>
+
+            {% if items %}
+            <div class="uk-grid-medium 
+                        uk-child-width-1-1@s 
+                        uk-child-width-1-2@m 
+                        uk-child-width-1-3@l" 
+                        uk-grid>
+
+                {% for item in items %}
+                <div>
+
+                    <div class="admin-card">
+
+                        <!-- Image -->
+                        <img src="{{ item.image.url }}" alt="{{ item.title }}">
+
+                        <!-- Body -->
+                        <div class="admin-card-body">
+
+                            <div class="admin-title">
+                                {{ item.title }}
+                            </div>
+
+                            <div class="admin-price">
+                                ₹{{ item.price_per_day }} / Day
+                            </div>
+
+                            
+                            <!-- Actions -->
+                            <div class="admin-actions">
+
+                                <a href="{% url 'adpanel:edit_item' item.id %}" class="edit-btn">
+                                    Edit
+                                </a>
+
+                                <a href="{% url 'adpanel:delete_item' item.id %}"
+                                   class="delete-btn"
+                                   onclick="return confirm('Delete this item?')">
+                                    Delete
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+                {% endfor %}
+
+            </div>
+
+            {% else %}
+            <div class="uk-alert-primary uk-text-center">
+                You have not listed any items yet.
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+</main>
+
+{% endblock %}

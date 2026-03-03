@@ -1,0 +1,228 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>{% block title %}Dashboard - BorrowBox{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/uikit.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/all.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/simple-line-icons.css' %}">
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+
+    <style>
+        body {
+            background: #f5f7fa;
+        }
+
+        .dashboard-sidebar {
+            min-height: 100vh;
+            background: #ffffff;
+            border-right: 1px solid #e5e5e5;
+        }
+
+        .dashboard-sidebar .uk-nav > li > a {
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: all 0.25s ease;
+        }
+
+        .dashboard-sidebar .uk-nav > li > a:hover {
+            background: #f3f8ff;
+            transform: translateX(4px);
+            color: #1e87f0;
+        }
+
+        .dashboard-sidebar .uk-nav > li.uk-active > a {
+            background: #eaf3ff;
+            color: #1e87f0;
+            font-weight: 600;
+        }
+
+        .dashboard-topbar {
+            background: #ffffff;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        @media (max-width: 960px) {
+            .dashboard-sidebar {
+                display: none;
+            }
+        }
+.stat-card {
+    border-radius: 16px;
+    padding: 25px;
+    color: white;
+    transition: 0.3s ease;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.gradient-blue {
+    background: linear-gradient(135deg, #1e87f0, #5dade2);
+}
+
+.gradient-purple {
+    background: linear-gradient(135deg, #8e44ad, #c39bd3);
+}
+
+.gradient-green {
+    background: linear-gradient(135deg, #27ae60, #58d68d);
+}
+
+.gradient-orange {
+    background: linear-gradient(135deg, #e67e22, #f5b041);
+}
+
+.stat-number {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    opacity: 0.9;
+    font-size: 14px;
+}
+
+</style>
+</head>
+
+<body>
+
+{% with current_url=request.resolver_match.url_name %}
+<div class="uk-grid-collapse" uk-grid>
+
+    <!-- ================= SIDEBAR ================= -->
+    <div class="uk-width-1-5@m dashboard-sidebar">
+        <div class="uk-padding">
+
+            <!-- Logo -->
+            <div class="uk-text-center uk-margin-bottom">
+                <a href="{% url 'home' %}">
+                    <img src="{% static 'img/logo.svg' %}" width="120">
+                </a>
+            </div>
+
+            <ul class="uk-nav uk-nav-default">
+
+                <!-- ================= COMMON ================= -->
+                <li class="uk-nav-header">Main</li>
+
+                <li class="{% if current_url == 'dashboard' %}uk-active{% endif %}">
+                    <a href="{% url 'adpanel:dashboard' %}">
+                        <span uk-icon="home"></span> Dashboard
+                    </a>
+                </li>
+
+                <!-- ================= SELLER PANEL ================= -->
+                {% if request.user.profile.is_seller %}
+                <li class="uk-nav-divider"></li>
+                <li class="uk-nav-header">Seller Panel</li>
+
+                <li class="{% if current_url == 'owner_dashboard' %}uk-active{% endif %}">
+                    <a href="{% url 'adpanel:owner_dashboard' %}">
+                        <span uk-icon="list"></span> Owner Dashboard
+                    </a>
+                </li>
+
+                <li class="{% if current_url == 'add_item' %}uk-active{% endif %}">
+                    <a href="{% url 'adpanel:add_item' %}">
+                        <span uk-icon="plus-circle"></span> Add Item
+                    </a>
+                </li>
+
+                <li class="{% if current_url == 'my_items' %}uk-active{% endif %}">
+                    <a href="{% url 'adpanel:my_items' %}">
+                        <span uk-icon="album"></span> My Items
+                    </a>
+                </li>
+                {% endif %}
+
+                <!-- ================= ADMIN PANEL ================= -->
+                {% if request.user.is_superuser %}
+                <li class="uk-nav-divider"></li>
+                <li class="uk-nav-header">Admin Panel</li>
+
+                <li class="{% if current_url == 'admin_dashboard' %}uk-active{% endif %}">
+                    <a href="{% url 'adpanel:admin_dashboard' %}">
+                        <span uk-icon="settings"></span> Admin Dashboard
+                    </a>
+                </li>
+                <li>
+    <a href="{% url 'adpanel:admin_seller_requests' %}">
+        <span uk-icon="users"></span> Seller Requests
+    </a>
+</li>
+  <li class="{% if current_url == 'admin_users' %}uk-active{% endif %}">
+                    <a href="{% url 'adpanel:admin_users' %}">
+                        <span uk-icon="users"></span> Users
+                    </a>
+                </li>
+                <li class="{% if current_url == 'admin_categories' %}uk-active{% endif %}">
+                    <a href="{% url 'adpanel:admin_categories' %}">
+                        <span uk-icon="tag"></span> Categories
+                    </a>
+                </li>
+                {% endif %}
+
+                <!-- ================= ACCOUNT ================= -->
+                <li class="uk-nav-divider"></li>
+                <li class="uk-nav-header">Account</li>
+
+                <li class="{% if current_url == 'profile' %}uk-active{% endif %}">
+                    <a href="{% url 'adpanel:profile' %}">
+                        <span uk-icon="user"></span> Profile
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'logout' %}">
+                        <span uk-icon="sign-out"></span> Logout
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+    </div>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <div class="uk-width-expand">
+
+        <!-- Topbar -->
+        <div class="dashboard-topbar uk-padding-small uk-flex uk-flex-between uk-flex-middle">
+            <h4 class="uk-margin-remove">
+                {% block page_title %}Dashboard{% endblock %}
+            </h4>
+
+            <div class="uk-text-muted">
+                Welcome, {{ request.user.username }}
+            </div>
+        </div>
+
+        <!-- Page Content -->
+        <div class="uk-section uk-section-small">
+            <div class="uk-container">
+                {% block content %}
+                {% endblock %}
+            </div>
+        </div>
+
+    </div>
+
+</div>
+{% endwith %}
+
+<!-- JS -->
+<script src="{% static 'js/jquery.min.js' %}"></script>
+<script src="{% static 'js/uikit.min.js' %}"></script>
+<script src="{% static 'js/uikit-icons.min.js' %}"></script>
+
+</body>
+</html>

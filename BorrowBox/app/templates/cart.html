@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="uk-section uk-section-large">
+    <div class="uk-container">
+
+        <h2 class="uk-heading-divider">Your Cart</h2>
+
+        {% if bookings %}
+
+        <div class="uk-card uk-card-default uk-card-body uk-border-rounded uk-box-shadow-medium">
+
+            {% with grand_total=0 %}
+            {% for booking in bookings %}
+
+            <div class="uk-grid-small uk-flex-middle uk-margin-bottom" uk-grid>
+                <!-- Item Image -->
+                <div class="uk-width-1-6@m">
+                    <img src="{{ booking.item.image.url }}"
+                         class="uk-border-rounded uk-width-1-1"
+                         alt="{{ booking.item.title }}">
+                </div>
+
+                <div class="uk-width-expand">
+                    <h4>{{ booking.item.title }}</h4>
+                    <p class="uk-text-meta">
+                        {{ booking.start_date }} → {{ booking.end_date }}
+                    </p>
+                    <p>
+                        ₹ {{ booking.total_price }}
+                    </p>
+                    <p class="uk-text-danger">
+                        Expires at: {{ booking.expires_at|time:"H:i" }}
+                    </p>
+                </div>
+
+                <div>
+                    <a href="{% url 'remove_from_cart' booking.id %}"
+                       class="uk-button uk-button-danger uk-border-rounded">
+                        Remove
+                    </a>
+                </div>
+
+            </div>
+
+            <hr>
+
+            {% endfor %}
+            {% endwith %}
+
+            <!-- Grand Total -->
+            <div class="uk-flex uk-flex-between uk-margin-top">
+    <h3>Total:</h3>
+    <h3 class="uk-text-success">
+        ₹ {{ grand_total }}
+    </h3>
+</div>
+
+            <!-- Payment Button -->
+            <div class="uk-margin-top uk-text-right">
+    <a href="{% url 'pay_now' %}"
+   class="uk-button uk-button-primary uk-button-large uk-border-rounded">
+    Pay Now
+</a>
+</div>
+        </div>
+
+        {% else %}
+
+        <div class="uk-card uk-card-muted uk-card-body uk-border-rounded uk-text-center">
+            <p>Your cart is empty.</p>
+            <a href="{% url 'item_listing' %}" class="uk-button uk-button-primary">
+                Browse Items
+            </a>
+        </div>
+
+        {% endif %}
+
+    </div>
+</div>
+
+{% endblock %}

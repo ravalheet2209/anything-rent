@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<main class="page-main">
+  <div class="section-banner">
+    <div class="section-banner__bg" style="background-image: url('{% static 'assets/img/bg-banner-article.jpg' %}');">
+      <div class="uk-container uk-text-center">
+        <div class="section-banner__content dark">
+          <div class="section-banner__title">Contact Us</div>
+          <div class="section-banner__breadcrumb">
+            <ul class="uk-breadcrumb">
+              <li><a href="#">Home</a></li>
+              <li><span>Get In Touch</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-content">
+    <div class="uk-section-large uk-container">
+      <div class="uk-grid uk-grid-medium" data-uk-grid>
+
+        <!-- LEFT SIDE -->
+        <div class="uk-width-1-3@m">
+          <div class="contact-card">
+            <div class="contact-card__box">
+              <div class="contact-card__icon"><span class="icon-location-pin"></span></div>
+              <div class="contact-card__desc">
+                <div class="contact-card__title">Office Address</div>
+                <div class="contact-card__value">
+                  4023 Armbrester Drive, Wilmington, CA 90744 - USA
+                </div>
+                <a class="contact-card__link" href="#!">Get Directions</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-card__box">
+              <div class="contact-card__icon"><span class="icon-call-in"></span></div>
+              <div class="contact-card__desc">
+                <div class="contact-card__title">Our Phone</div>
+                <a class="contact-card__value" href="tel:1009236985">+1 (009) 236 985</a>
+                <a class="contact-card__value" href="tel:10092369869">+1 (009) 236 986-9</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-card__box">
+              <div class="contact-card__icon"><span class="icon-envelope-open"></span></div>
+              <div class="contact-card__desc">
+                <div class="contact-card__title">Email Address</div>
+                <a class="contact-card__value" href="mailto:support@my-domain.com">support@my-domain.com</a>
+                <a class="contact-card__value" href="mailto:listings@ecata-dir.com">listings@ecata-dir.com</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="uk-width-2-3@m">
+          <h2 class="uk-h2">Get in touch with us</h2>
+          <p>
+            Continue exploring the great places. Eiusmod temporl incididunt utys labore<br>
+            dolore magna aliqua sed enim audy lorem ipsum dolor.
+          </p>
+
+          <!-- ✅ SUCCESS MESSAGE BLOCK -->
+          {% if messages %}
+            {% for message in messages %}
+              <div class="uk-alert-success" uk-alert>
+                <a class="uk-alert-close" uk-close></a>
+                <p>{{ message }}</p>
+              </div>
+            {% endfor %}
+          {% endif %}
+
+          <!-- CONTACT FORM -->
+          <form method="POST">
+            {% csrf_token %}
+            <div class="uk-grid uk-grid-medium uk-child-width-1-2@s" data-uk-grid>
+              <div>
+                <input class="uk-input" type="text" name="first_name" placeholder="First Name" required>
+              </div>
+              <div>
+                <input class="uk-input" type="text" name="last_name" placeholder="Last Name" required>
+              </div>
+              <div>
+                <input class="uk-input" type="email" name="email" placeholder="Email" required>
+              </div>
+              <div>
+                <input class="uk-input" type="number" name="phone" placeholder="Phone" required>
+              </div>
+              <div class="uk-width-1-1">
+                <input class="uk-input" type="text" name="subject" placeholder="Subject" required>
+              </div>
+              <div class="uk-width-1-1">
+                <textarea class="uk-textarea" name="message" placeholder="Message" required></textarea>
+              </div>
+              <div class="uk-width-1-1">
+                <button class="uk-button uk-button-danger uk-button-large" type="submit">
+                  Send message
+                </button>
+                
+              </div>
+            </div>
+          </form>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- MAP -->
+    <div class="contact-map">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m10!1m8!1m3!1d234981.13339298996!2d72.5745664!3d23.0391808!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1769856676786!5m2!1sen!2sin">
+        loading="lazy">
+      </iframe>
+    </div>
+  </div>
+</main>
+
+<!-- OPTIONAL: auto-hide message -->
+<script>
+  setTimeout(function () {
+    document.querySelectorAll('.uk-alert').forEach(el => el.remove());
+  }, 3000);
+</script>
+
+{% endblock %}

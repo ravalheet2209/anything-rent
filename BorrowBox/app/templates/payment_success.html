@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="uk-section uk-section-large">
+    <div class="uk-container uk-text-center">
+
+        <div class="uk-card uk-card-default uk-card-body uk-border-rounded uk-box-shadow-medium">
+
+            <h2 class="uk-text-success">Payment Successful 🎉</h2>
+
+            <p>Your booking has been confirmed.</p>
+
+            <a href="{% url 'item_listing' %}"
+               class="uk-button uk-button-primary uk-border-rounded uk-margin-top">
+                Continue Browsing
+            </a>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

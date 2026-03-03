@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<main class="page-main">
+
+    <!-- ===== BANNER ===== -->
+    <div class="section-banner">
+        <div class="section-banner__bg"
+             style="background-image: url({% static 'img/bg-banner-article.jpg' %});">
+
+            <div class="uk-container">
+                <div class="section-banner__content uk-text-center">
+                    <h1 class="section-banner__title">Our Blog</h1>
+                    <p class="section-banner__text">
+                        Rental tips, updates, and marketplace insights.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- ===== BLOG GRID ===== -->
+    <div class="uk-section uk-section-large">
+        <div class="uk-container">
+
+            <div class="uk-grid-medium uk-child-width-1-2@s uk-child-width-1-3@m" uk-grid>
+
+                <!-- BLOG CARD -->
+                <div>
+                    <div class="uk-card uk-card-default uk-card-hover">
+                        <div class="uk-card-media-top">
+                            <img src="{% static 'img/rent-item-1.jpg' %}" alt="">
+                        </div>
+                        <div class="uk-card-body">
+                            <h3 class="uk-card-title">
+                                Why Renting is Better Than Buying
+                            </h3>
+                            <p>
+                                Discover how renting saves money and reduces waste in the modern economy.
+                            </p>
+                            <a href="#" class="uk-button uk-button-text">
+                                Read More →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="uk-card uk-card-default uk-card-hover">
+                        <div class="uk-card-media-top">
+                            <img src="{% static 'img/rent-item-2.jpg' %}" alt="">
+                        </div>
+                        <div class="uk-card-body">
+                            <h3 class="uk-card-title">
+                                Top 5 Items You Should Rent
+                            </h3>
+                            <p>
+                                From cameras to vehicles — here are the most rented items.
+                            </p>
+                            <a href="#" class="uk-button uk-button-text">
+                                Read More →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="uk-card uk-card-default uk-card-hover">
+                        <div class="uk-card-media-top">
+                            <img src="{% static 'img/rent-item-3.jpg' %}" alt="">
+                        </div>
+                        <div class="uk-card-body">
+                            <h3 class="uk-card-title">
+                                How to Safely Rent Online
+                            </h3>
+                            <p>
+                                Follow these tips to ensure secure and smooth rental transactions.
+                            </p>
+                            <a href="#" class="uk-button uk-button-text">
+                                Read More →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</main>
+
+{% endblock %}

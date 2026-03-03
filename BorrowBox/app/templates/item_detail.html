@@ -1,0 +1,261 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="uk-section uk-section-large">
+    <div class="uk-container">
+
+        <div class="uk-card uk-card-default uk-card-body uk-border-rounded uk-box-shadow-medium">
+
+            <div class="uk-grid-large" uk-grid>
+
+                <!-- Item Image -->
+                <div class="uk-width-1-2@m">
+                    <img src="{{ item.image.url }}"
+                         class="uk-border-rounded uk-width-1-1"
+                         alt="{{ item.title }}">
+                </div>
+
+                <!-- Item Details -->
+                <div class="uk-width-1-2@m">
+
+                    <h2 class="uk-heading-divider">{{ item.title }}</h2>
+
+                    <p class="uk-text-meta">
+                        Category: {{ item.category }}
+                    </p>
+
+                    <p>{{ item.description }}</p>
+
+                    <hr>
+
+                    <h3 class="uk-text-success">
+                        ₹{{ item.price_per_day }} / Day
+                    </h3>
+
+                    <p><strong>Location:</strong> {{ item.location }}</p>
+                    <p><strong>Owner:</strong> {{ item.owner.username }}</p>
+
+                    <!-- Calendar Card -->
+                    <div class="uk-card uk-card-default uk-card-body uk-border-rounded uk-margin-medium-top">
+
+                        <div class="uk-flex uk-flex-between uk-flex-middle uk-margin-small-bottom">
+                            <h4 class="uk-margin-remove">Select Dates</h4>
+                            <div class="uk-text-small">
+                                <span class="legend-box booked"></span> Booked
+                                <span class="legend-box selected"></span> Selected
+                            </div>
+                        </div>
+
+                        <div id="calendar"></div>
+
+                    </div>
+
+                    <!-- Booking Form -->
+                    <form method="POST" action="{% url 'add_to_cart' item.id %}" class="uk-margin-top">
+                        {% csrf_token %}
+
+                        <input type="hidden" id="start_date" name="start_date">
+                        <input type="hidden" id="end_date" name="end_date">
+
+                        <!-- Price Summary -->
+                        <div class="uk-card uk-card-muted uk-card-body uk-border-rounded uk-margin-small-top">
+                            <div class="uk-flex uk-flex-between">
+                                <div>
+                                    <span class="uk-text-muted">Days</span>
+                                    <h4 id="total_days" class="uk-margin-remove">0</h4>
+                                </div>
+                                <div class="uk-text-right">
+                                    <span class="uk-text-muted">Total</span>
+                                    <h4 class="uk-text-success uk-margin-remove">
+                                        ₹ <span id="total_price">0.00</span>
+                                    </h4>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="uk-margin-top uk-flex uk-flex-between">
+                            <button type="submit"
+                                    class="uk-button uk-button-primary uk-border-rounded">
+                                Add To Cart
+                            </button>
+
+                            <a href="{% url 'cart' %}"
+                               class="uk-button uk-button-default uk-border-rounded">
+                                View Cart
+                            </a>
+
+                            <a href="{% url 'item_listing' %}"
+                               class="uk-button uk-button-text">
+                                Back
+                            </a>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FullCalendar -->
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+
+<style>
+
+/* Calendar Container */
+#calendar {
+    padding: 10px;
+}
+
+/* Remove default grid borders */
+.fc-theme-standard td,
+.fc-theme-standard th {
+    border: none !important;
+}
+
+.fc-scrollgrid {
+    border: none !important;
+}
+
+/* Day cell */
+.fc-daygrid-day {
+    border-radius: 8px;
+    transition: 0.2s ease;
+}
+
+.fc-daygrid-day:hover {
+    background: #f7f9fc;
+}
+
+/* Header */
+.fc-toolbar-title {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* Buttons */
+.fc-button {
+    background: #f0f2f5 !important;
+    border: none !important;
+    color: #333 !important;
+    border-radius: 6px !important;
+}
+
+.fc-button:hover {
+    background: #e4e6ea !important;
+}
+
+/* Selected */
+.fc .fc-highlight {
+    background: rgba(0, 150, 136, 0.2) !important;
+}
+
+/* Booked */
+.fc-bg-event {
+    background: rgba(255, 77, 79, 0.25) !important;
+}
+
+/* Today */
+.fc-day-today {
+    background: rgba(0, 150, 136, 0.08) !important;
+}
+
+/* Legend */
+.legend-box {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    margin: 0 6px 0 12px;
+}
+
+.legend-box.booked {
+    background: rgba(255, 77, 79, 0.6);
+}
+
+.legend-box.selected {
+    background: rgba(0, 150, 136, 0.6);
+}
+
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const pricePerDay = parseFloat("{{ item.price_per_day }}");
+    const calendarEl = document.getElementById('calendar');
+
+    fetch("{% url 'get_booked_dates' item.id %}")
+        .then(response => response.json())
+        .then(bookings => {
+
+            const calendar = new FullCalendar.Calendar(calendarEl, {
+
+                initialView: 'dayGridMonth',
+                selectable: true,
+                selectMirror: true,
+
+                validRange: {
+                    start: new Date().toISOString().split('T')[0]
+                },
+
+                events: bookings.map(range => ({
+                    start: range.start,
+                    end: range.end,
+                    display: 'background',
+                    color: '#ff4d4f'
+                })),
+
+                selectAllow: function(selectInfo) {
+
+                    const selectedStart = new Date(selectInfo.startStr);
+                    const selectedEnd = new Date(selectInfo.endStr);
+
+                    for (let range of bookings) {
+
+                        let bookedStart = new Date(range.start);
+                        let bookedEnd = new Date(range.end);
+                        bookedEnd.setDate(bookedEnd.getDate() - 1);
+
+                        if (
+                            selectedStart <= bookedEnd &&
+                            selectedEnd > bookedStart
+                        ) {
+                            return false;
+                        }
+                    }
+
+                    return true;
+                },
+
+                select: function(info) {
+
+                    const start = new Date(info.startStr);
+                    const end = new Date(info.endStr);
+
+                    const days = Math.ceil((end - start) / (1000 * 60 * 60 * 24));
+
+                    if (days <= 0) {
+                        calendar.unselect();
+                        return;
+                    }
+
+                    const total = days * pricePerDay;
+
+                    document.getElementById("start_date").value = info.startStr;
+                    document.getElementById("end_date").value = info.endStr;
+                    document.getElementById("total_days").innerText = days;
+                    document.getElementById("total_price").innerText = total.toFixed(2);
+                }
+
+            });
+
+            calendar.render();
+        });
+
+});
+</script>
+
+{% endblock %}

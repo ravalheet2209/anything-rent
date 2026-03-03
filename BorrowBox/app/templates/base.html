@@ -1,0 +1,234 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="zxx">
+
+
+<!-- Mirrored from pro-theme.com/html/doremi/page-home-1.html by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 23 Jan 2026 07:08:56 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=UTF-8" /><!-- /Added by HTTrack -->
+<head>
+  <meta charset="utf-8">
+  <title>BorrowBox - Buy, Sell or Rent</title>
+  <meta content="Chernyh Mihail" name="author">
+  <meta content="Dorami - Buy, Sell or Rent" name="description">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="HandheldFriendly" content="true">
+  <meta name="format-detection" content="telephone=no">
+  <meta content="IE=edge" http-equiv="X-UA-Compatible">
+  <link rel="apple-touch-icon" sizes="57x57" href="/img/favicon/apple-icon-57x57.png">
+  <link rel="apple-touch-icon" sizes="60x60" href="/img/favicon/apple-icon-60x60.png">
+  <link rel="apple-touch-icon" sizes="72x72" href="/img/favicon/apple-icon-72x72.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/favicon/apple-icon-76x76.png">
+  <link rel="apple-touch-icon" sizes="114x114" href="/img/favicon/apple-icon-114x114.png">
+  <link rel="apple-touch-icon" sizes="120x120" href="/img/favicon/apple-icon-120x120.png">
+  <link rel="apple-touch-icon" sizes="144x144" href="/img/favicon/apple-icon-144x144.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="/img/favicon/apple-icon-152x152.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/favicon/apple-icon-180x180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon/android-icon-192x192.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/img/favicon/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon/favicon-16x16.png">
+  <meta name="msapplication-TileColor" content="#ffffff">
+  <meta name="msapplication-TileImage" content="/img/favicon/ms-icon-144x144.png">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" href="{% static '/css/uikit.min.css' %}">
+  <link rel="stylesheet" href="{% static '/css/all.min.css' %}">
+  <link rel="stylesheet" href="{% static '/css/simple-line-icons.css' %}">
+  <link rel="stylesheet" href="{% static '/css/main.css' %}">
+  <link href='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css' rel='stylesheet'>
+<script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js'></script>
+</head>
+
+
+
+<body class="page-home">
+  <div class="page-wrapper">
+    <header class="page-header ">
+      <div class="page-header__scroll" data-uk-sticky="top: 100vh">
+        <div class="uk-container uk-container-xlarge">
+          <div class="page-header__inner">
+            <div class="page-header__left">
+              <div class="page-header__logo logo"><a class="logo__link" href="/"><img class="logo__img" src="{% static '/img/logo.svg' %}" alt="Doremi"></a></div>
+            </div>
+            <div class="page-header__right">
+              <div class="page-header__mainmenu">
+                <nav class="mainmenu" data-uk-navbar="">
+                  <ul class="uk-navbar-nav">
+                    <li><a href="/"> Home</a>
+                    
+                    </li>
+                    <li><a href="/item_listing/">Items</a>
+                    
+                    </li>
+                    <li><a href="/blog_grid/">Blog</a>
+                 
+                    </li>
+                  </ul>
+                </nav>
+              </div>
+              {% comment %} <div class="page-header__sing-in"><a class="sing-in" href="/login/"> <i class="fas fa-sign-in-alt"></i><span>Sign in or Register</span></a></div> {% endcomment %}
+
+              {% if user.is_authenticated %}
+
+<div class="page-header__sing-in uk-inline">
+
+    <!-- Trigger Button -->
+    <a href="#" class="sing-in">
+        <i class="fas fa-user"></i>
+        <span>{{ user.username }}</span>
+        <span uk-icon="chevron-down"></span>
+    </a>
+
+    <!-- Dropdown -->
+    <div uk-dropdown="mode: click; pos: bottom-right" class="uk-dropdown uk-dropdown-small">
+        <ul class="uk-nav uk-dropdown-nav">
+
+            <li><a href="/adpanel/profile/">Profile</a></li>
+           
+            <li><a href="{% url 'adpanel:dashboard' %}">Dashboard</a></li>
+
+            <li class="uk-nav-divider"></li>
+
+            <li>
+                <a href="{% url 'logout' %}">
+                    <span class="fas fa-sign-out-alt"></span>
+                    Logout
+                </a>
+            </li>
+
+        </ul>
+    </div>
+
+</div>
+
+{% else %}
+
+<div class="nav-right-btn mt-2">
+    <a href="{% url 'login' %}" class="theme-btn">
+        <span class="fas fa-sign-in-alt"></span>
+        Login / Register
+    </a>
+</div>
+
+{% endif %}
+
+              
+              <div class="page-header__btn-menu"><a href="#offcanvas" data-uk-toggle data-uk-icon="menu"></a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+
+ {% block content %}
+    {% endblock %}
+
+
+    <footer class="page-footer">
+      <div class="page-footer__top">
+        <div class="uk-container">
+          <div class="uk-grid" data-uk-grid>
+            <div class="uk-width-1-3@m uk-width-1-2@s">
+              <div class="logo"><a class="logo__link" href="index.html"><img class="logo__img" src="{% static '/img/logo.svg' %}" alt="Doremi"></a></div>
+              <p>Eiusmod tempora incididunt dolore<br> magna aliqua sed enim lorem ipsum<br> sit amet consectetur.</p>
+              <ul class="uk-list">
+                <li> <span>Email: </span><a href="mailto:support@domain.com">support@domain.com</a></li>
+                <li> <span>Phone: </span><a href="tel:104023513690">+1 (040) 2351 3690</a></li>
+              </ul>
+            </div>
+            <div class="uk-width-1-3@m uk-width-1-2@s uk-flex-last@m">
+              <h3 class="uk-h3">Join Our Community</h3>
+              <p>Continue exploring the great places.</p>
+              <div class="uk-grid uk-grid-small uk-child-width-1-2@s" data-uk-grid>
+                <div><img src="{% static '/img/AppStore.svg' %}" alt="AppStore"></div>
+                <div><img src="{% static '/img/PlayStore.svg' %}" alt="PlayStore"></div>
+              </div>
+              <h3 class="uk-h3">Connect Socially</h3>
+              <ul class="social">
+                <li><a href="page-typography.html"><i class="fab fa-twitter"></i></a></li>
+                <li><a href="page-typography.html"><i class="fab fa-facebook-f"></i></a></li>
+                <li><a href="page-typography.html"><i class="fab fa-instagram"></i></a></li>
+                <li><a href="page-typography.html"><i class="fab fa-pinterest-p"></i></a></li>
+                <li><a href="page-typography.html"><i class="fab fa-youtube"></i></a></li>
+              </ul>
+            </div>
+            <div class="uk-width-1-3@m uk-visible@s">
+              <div class="uk-grid uk-grid-small uk-child-width-1-2@s" data-uk-grid>
+                <div>
+                  <h3 class="uk-h3">Ameda Hilson</h3>
+                  <ul class="uk-nav uk-nav-default">
+                    <li> <a href="page-typography.html">Our Company</a></li>
+                    <li> <a href="page-typography.html">Our Blog</a></li>
+                    <li> <a href="page-typography.html">Support</a></li>
+                    <li> <a href="page-typography.html">How It Works</a></li>
+                    <li> <a href="page-typography.html">List An Item</a></li>
+                    <li> <a href="page-typography.html">Disclaimers</a></li>
+                  </ul>
+                </div>
+                <div>
+                  <h3 class="uk-h3">Other Links</h3>
+                  <ul class="uk-nav uk-nav-default">
+                    <li> <a href="#!"> Login Or Register</a></li>
+                    <li> <a href="#!"> Gurantee</a></li>
+                    <li> <a href="#!"> Browse Items</a></li>
+                    <li> <a href="#!"> Read FAQ’s</a></li>
+                    <li> <a href="#!"> Terms of Service</a></li>
+                    <li> <a href="#!"> Leave Feedback</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="page-footer__bottom">
+        <div class="uk-container"><span>© 2020 Doremi - Buy Sell or Rent. All rights reserved.</span></div>
+      </div>
+      <div id="offcanvas" data-uk-offcanvas="overlay: true">
+        <div class="uk-offcanvas-bar uk-flex uk-flex-column uk-flex-between"><button class="uk-offcanvas-close" type="button" data-uk-close=""></button>
+          <div>
+            <div class="uk-margin">
+              <div class="logo"><a class="logo__link" href="index.html"><img class="logo__img" src="{% static '/img/logo.svg' %}" alt="Doremi"></a></div>
+            </div>
+            <div class="uk-margin-medium">
+              <ul class="uk-nav uk-nav-default uk-nav-parent-icon" data-uk-nav>
+                <li class="uk-parent"><a href="page-home-1.html">Home</a>
+                  <ul class="uk-nav-sub">
+                    <li><a href="page-home-1.html">Home page 1</a></li>
+                    <li><a href="page-home-2.html">Home page 2</a></li>
+                  </ul>
+                </li>
+                <li class="uk-parent"><a href="#!">Items</a>
+                  <ul class="uk-nav-sub">
+                    <li><a href="page-item-listing.html">Item listing</a></li>
+                    <li><a href="page-single-item.html">Single item</a></li>
+                  </ul>
+                </li>
+                <li class="uk-parent"><a href="page-blog-grid.html">Pages</a>
+                  <ul class="uk-nav-sub">
+                    <li><a href="page-blog-grid.html">Blog grid</a></li>
+                    <li><a href="page-blog-list.html">Blog list</a></li>
+                    <li><a href="page-blog-article.html">Blog article</a></li>
+                    <li><a href="page-contacts.html">Contacts</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div>
+            <div class="uk-margin uk-text-center"><a class="sing-in" href="#!"> <i class="fas fa-sign-in-alt"></i><span>Sign in or Register</span></a></div>
+            <div class="uk-margin"> <a class="uk-button uk-button-primary" href="#!"> <span data-uk-icon="plus"></span><span>List An Item</span></a></div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script src="{% static '/js/jquery.min.js' %}"></script>
+  <script src="{% static '/js/uikit.min.js' %}"></script>
+  <script src="{% static '/js/uikit-icons.min.js' %}"></script>
+  <script src="{% static '/js/main.js' %}"></script>
+</body>
+
+
+</html>

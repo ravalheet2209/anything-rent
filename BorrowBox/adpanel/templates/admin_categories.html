@@ -1,0 +1,39 @@
+{% extends "base_dashboard.html" %}
+
+{% block page_title %}Categories{% endblock %}
+
+{% block content %}
+
+<div class="uk-card uk-card-default uk-card-body uk-border-rounded">
+
+    <form method="POST" action="{% url 'adpanel:add_category' %}" class="uk-margin-bottom">
+        {% csrf_token %}
+        <div class="uk-flex">
+            <input class="uk-input" type="text" name="name" placeholder="New Category" required>
+            <button class="uk-button uk-button-primary uk-margin-left">
+                Add
+            </button>
+        </div>
+    </form>
+
+</div>
+
+<div class="uk-grid-small uk-child-width-1-4@m uk-margin-top" uk-grid>
+
+    {% for category in categories %}
+    <div>
+        <div class="uk-card uk-card-default uk-card-hover uk-card-body uk-border-rounded uk-text-center">
+            <h4>{{ category.name }}</h4>
+            <a href="{% url 'adpanel:delete_category' category.id %}"
+               class="uk-button uk-button-danger uk-button-small uk-margin-top">
+               Delete
+            </a>
+        </div>
+    </div>
+    {% empty %}
+    <p>No categories yet.</p>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

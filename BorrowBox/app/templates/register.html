@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<main class="page-main">
+
+  <!-- Banner -->
+  <div class="section-banner">
+    <div class="section-banner__bg" style="background-image: url('{% static "assets/img/bg-banner-article.jpg" %}');">
+      <div class="uk-container uk-text-center">
+        <div class="section-banner__content dark">
+          <div class="section-banner__title">Register</div>
+          <ul class="uk-breadcrumb uk-flex-center">
+            <li><a href="/home">Home</a></li>
+            <li><span>Register</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Register Form -->
+  <div class="page-content">
+    <div class="uk-section uk-container uk-flex uk-flex-center">
+      <div class="uk-width-1-2@m">
+        <div class="uk-card uk-card-default uk-card-body uk-box-shadow-large">
+
+          <h3 class="uk-card-title uk-text-center">Create Account</h3>
+          <p class="uk-text-center">Join today</p>
+
+          <!-- Display messages -->
+          {% if messages %}
+            {% for message in messages %}
+              <div class="uk-alert-{{ message.tags }}" uk-alert>
+                <a class="uk-alert-close" uk-close></a>
+                {{ message }}
+              </div>
+            {% endfor %}
+          {% endif %}
+
+          <form method="POST">
+            {% csrf_token %}
+
+            <div class="uk-margin">
+              <label class="uk-form-label">Username</label>
+              <input class="uk-input" type="text" name="username" required>
+            </div>
+
+            <div class="uk-margin">
+              <label class="uk-form-label">Name</label>
+              <input class="uk-input" type="text" name="name" required>
+            </div>
+
+            <div class="uk-margin">
+              <label class="uk-form-label">Email</label>
+              <input class="uk-input" type="email" name="email" required>
+            </div>
+
+            <div class="uk-margin">
+              <label class="uk-form-label">password</label>
+              <input class="uk-input" type="password" name="password" required>
+            </div>
+
+            <div class="uk-margin uk-text-center">
+              <button type="submit" class="uk-button uk-button-danger uk-button-large uk-width-1-1">
+                Register
+              </button>
+            </div>
+
+          </form>
+
+          <div class="uk-text-center uk-margin-top">
+            <p>Already have an account? <a href="/login">Login here</a></p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+
+{% endblock %}

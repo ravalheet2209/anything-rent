@@ -1,0 +1,137 @@
+{% extends 'base_dashboard.html' %}
+{% load static %}
+
+{% block page_title %}My Profile{% endblock %}
+
+{% block content %}
+
+<div class="uk-card uk-card-default uk-card-body uk-border-rounded">
+
+    <!-- SUCCESS / ERROR MESSAGES -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="uk-alert-{{ message.tags }}" uk-alert>
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- HEADER SECTION -->
+    <div class="uk-margin-bottom">
+        <h3 class="uk-margin-remove">{{ request.user.username }}</h3>
+        <p class="uk-text-muted uk-margin-remove">
+            Joined {{ request.user.date_joined|date:"F Y" }}
+        </p>
+    </div>
+
+    <hr>
+
+    <!-- PROFILE FORM -->
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="uk-grid-medium" uk-grid>
+
+            <!-- FIRST NAME -->
+            <div class="uk-width-1-2@m">
+                <label class="uk-form-label">First Name</label>
+                <input class="uk-input"
+                       type="text"
+                       name="first_name"
+                       value="{{ request.user.first_name|default_if_none:'' }}">
+            </div>
+
+            <!-- EMAIL -->
+            <div class="uk-width-1-2@m">
+                <label class="uk-form-label">Email</label>
+                <input class="uk-input"
+                       type="email"
+                       name="email"
+                       value="{{ request.user.email|default_if_none:'' }}">
+            </div>
+
+            <!-- PHONE (Profile Model) -->
+            <div class="uk-width-1-2@m">
+                <label class="uk-form-label">Phone</label>
+                <input class="uk-input"
+                       type="text"
+                       name="phone"
+                       value="{{ request.user.profile.phone|default_if_none:'' }}">
+            </div>
+
+            <!-- ADDRESS (Profile Model) -->
+            <div class="uk-width-1-2@m">
+                <label class="uk-form-label">Address</label>
+                <input class="uk-input"
+                       type="text"
+                       name="address"
+                       value="{{ request.user.profile.address|default_if_none:'' }}">
+            </div>
+
+            <!-- USERNAME (READ ONLY) -->
+            <div class="uk-width-1-1">
+                <label class="uk-form-label">Username</label>
+                <input class="uk-input"
+                       type="text"
+                       value="{{ request.user.username }}"
+                       disabled>
+            </div>
+
+        </div>
+
+        <!-- BUTTONS -->
+        <div class="uk-margin-top uk-flex uk-flex-between">
+
+            <a href="{% url 'adpanel:dashboard' %}"
+               class="uk-button uk-button-default">
+                Back
+            </a>
+
+            <button type="submit"
+                    class="uk-button uk-button-primary">
+                Save Changes
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+<!-- ================= SELLER SECTION ================= -->
+
+<div class="uk-card uk-card-default uk-card-body uk-border-rounded uk-margin-top">
+
+    <h4>Seller Account</h4>
+    <hr>
+
+    {% if request.user.profile.seller_status == "none" %}
+        <p>You are not a seller yet.</p>
+        <a href="{% url 'adpanel:request_seller' %}"
+           class="uk-button uk-button-primary">
+           Become a Seller
+        </a>
+
+    {% elif request.user.profile.seller_status == "pending" %}
+        <div class="uk-alert-warning" uk-alert>
+            Your seller request is pending admin approval.
+        </div>
+
+    {% elif request.user.profile.seller_status == "approved" %}
+        <div class="uk-alert-success" uk-alert>
+            You are an approved seller. Seller dashboard unlocked.
+        </div>
+
+    {% elif request.user.profile.seller_status == "rejected" %}
+        <div class="uk-alert-danger" uk-alert>
+            Your seller request was rejected.
+        </div>
+        <a href="{% url 'adpanel:request_seller' %}"
+           class="uk-button uk-button-default">
+           Request Again
+        </a>
+    {% endif %}
+
+</div>
+
+{% endblock %}

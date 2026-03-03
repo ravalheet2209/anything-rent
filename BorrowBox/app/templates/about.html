@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<main class="page-main">
+
+    <!-- ===== BANNER ===== -->
+    <div class="section-banner">
+        <div class="section-banner__bg"
+             style="background-image: url({% static 'img/bg-banner-custome.jpg' %});">
+
+            <div class="uk-container">
+                <div class="section-banner__content uk-text-center">
+                    <h1 class="section-banner__title">About Us</h1>
+                    <p class="section-banner__text">
+                        Building a smarter rental marketplace.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <div class="uk-section uk-section-large">
+        <div class="uk-container uk-container-small">
+
+            <h2 class="uk-text-center">Who We Are</h2>
+
+            <p class="uk-text-lead uk-text-center">
+                We are a digital rental platform designed to connect people
+                who want to rent items with those who have items to share.
+            </p>
+
+            <p>
+                Our mission is to promote the shared economy by reducing
+                unnecessary purchases and encouraging resource reuse.
+                Whether it's electronics, vehicles, tools, or equipment —
+                our platform makes renting simple, secure, and affordable.
+            </p>
+
+            <hr class="uk-divider-icon">
+
+            <h3 class="uk-text-center">Our Vision</h3>
+
+            <p>
+                To become a trusted marketplace where users can
+                confidently rent and list items with complete transparency
+                and security.
+            </p>
+
+        </div>
+    </div>
+
+</main>
+
+{% endblock %}

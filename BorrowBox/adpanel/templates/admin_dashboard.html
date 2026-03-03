@@ -1,0 +1,39 @@
+{% extends "base_dashboard.html" %}
+
+{% block page_title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="uk-grid-small uk-child-width-1-4@m" uk-grid>
+
+    <div>
+        <div class="uk-card uk-card-default uk-card-hover uk-card-body uk-border-rounded">
+            <h3>{{ total_users }}</h3>
+            <p>Total Users</p>
+        </div>
+    </div>
+
+    <div>
+        <div class="uk-card uk-card-default uk-card-hover uk-card-body uk-border-rounded">
+            <h3>{{ total_items }}</h3>
+            <p>Total Items</p>
+        </div>
+    </div>
+
+    <div>
+        <div class="uk-card uk-card-default uk-card-hover uk-card-body uk-border-rounded">
+            <h3>{{ total_categories }}</h3>
+            <p>Total Categories</p>
+        </div>
+    </div>
+
+    <div>
+        <div class="uk-card uk-card-danger uk-card-body uk-border-rounded">
+            <h3>{{ pending_sellers }}</h3>
+            <p>Pending Sellers</p>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

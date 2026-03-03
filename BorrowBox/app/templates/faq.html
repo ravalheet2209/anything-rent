@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<main class="page-main">
+
+    <!-- ===== BANNER ===== -->
+    <div class="section-banner">
+        <div class="section-banner__bg"
+             style="background-image: url({% static 'img/bg-banner-article.jpg' %});">
+
+            <div class="uk-container">
+                <div class="section-banner__content uk-text-center">
+                    <h1 class="section-banner__title">Frequently Asked Questions</h1>
+                    <p class="section-banner__text">
+                        Everything you need to know about renting and listing items.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- ===== FAQ SECTION ===== -->
+    <div class="uk-section uk-section-large">
+        <div class="uk-container uk-container-small">
+
+            <h2 class="uk-text-center uk-margin-large-bottom">
+                General Questions
+            </h2>
+
+            <ul uk-accordion="multiple: true">
+
+                <li class="uk-open">
+                    <a class="uk-accordion-title" href="#">
+                        How does the renting process work?
+                    </a>
+                    <div class="uk-accordion-content">
+                        <p>
+                            Browse items, select the one you need, choose your rental duration,
+                            and place a booking request. Once approved, you can proceed with payment
+                            and enjoy your rental.
+                        </p>
+                    </div>
+                </li>
+
+                <li>
+                    <a class="uk-accordion-title" href="#">
+                        How do I list my item for rent?
+                    </a>
+                    <div class="uk-accordion-content">
+                        <p>
+                            Simply log in, click on "List An Item", fill in the details,
+                            upload images, and submit. Once approved by admin, your item
+                            will be visible to other users.
+                        </p>
+                    </div>
+                </li>
+
+                <li>
+                    <a class="uk-accordion-title" href="#">
+                        Is online payment secure?
+                    </a>
+                    <div class="uk-accordion-content">
+                        <p>
+                            Yes. We integrate secure payment gateways to ensure all
+                            transactions are safe and encrypted.
+                        </p>
+                    </div>
+                </li>
+
+                <li>
+                    <a class="uk-accordion-title" href="#">
+                        Can I cancel a booking?
+                    </a>
+                    <div class="uk-accordion-content">
+                        <p>
+                            Yes, bookings can be cancelled before approval. After approval,
+                            cancellation policies may apply depending on the rental agreement.
+                        </p>
+                    </div>
+                </li>
+
+                <li>
+                    <a class="uk-accordion-title" href="#">
+                        What happens if an item gets damaged?
+                    </a>
+                    <div class="uk-accordion-content">
+                        <p>
+                            In case of damage, the renter may be responsible as per the
+                            agreed rental terms. Disputes can be handled via admin support.
+                        </p>
+                    </div>
+                </li>
+
+            </ul>
+
+        </div>
+    </div>
+
+</main>
+
+{% endblock %}

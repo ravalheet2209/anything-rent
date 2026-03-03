@@ -1,0 +1,150 @@
+{% extends 'base_dashboard.html' %}
+{% load static %}
+
+{% block page_title %}Edit Item{% endblock %}
+
+{% block content %}
+
+<div class="uk-card uk-card-default uk-card-body uk-border-rounded">
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <!-- TITLE -->
+        <div class="uk-margin">
+            <label class="uk-form-label">Title</label>
+            <div class="uk-form-controls">
+                <input class="uk-input" 
+                       type="text" 
+                       name="title" 
+                       value="{{ item.title }}" 
+                       required>
+            </div>
+        </div>
+
+        <!-- CATEGORY -->
+        <div class="uk-margin">
+            <label class="uk-form-label">Category</label>
+            <div class="uk-form-controls">
+                <select class="uk-select" name="category" required>
+                    {% for cat in categories %}
+                        <option value="{{ cat.id }}"
+                            {% if item.category.id == cat.id %}
+                                selected
+                            {% endif %}
+                        >
+                            {{ cat.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <!-- DESCRIPTION -->
+        <div class="uk-margin">
+            <label class="uk-form-label">Description</label>
+            <div class="uk-form-controls">
+                <textarea class="uk-textarea" 
+                          name="description" 
+                          rows="4"
+                          required>{{ item.description }}</textarea>
+            </div>
+        </div>
+
+        <!-- PRICE -->
+        <div class="uk-margin">
+            <label class="uk-form-label">Price Per Day (₹)</label>
+            <div class="uk-form-controls">
+                <input class="uk-input" 
+                       type="number" 
+                       name="price_per_day" 
+                       value="{{ item.price_per_day }}" 
+                       >
+            </div>
+        </div>
+<!-- Location   -->
+        <div class="uk-margin">
+            <label class="uk-form-label">Location</label>
+            <div class="uk-form-controls">
+                <input class="uk-input" 
+                       type="text" 
+                       name="location" 
+                       value="{{ item.location }}" 
+                       required>
+            </div>
+        </div>
+
+
+      <!-- CURRENT IMAGE -->
+<div class="uk-margin">
+    <label class="uk-form-label">Current Image</label><br>
+
+    {% if item.image %}
+        <img id="imagePreview"
+             src="{{ item.image.url }}" 
+             alt="{{ item.title }}"
+             class="uk-border-rounded uk-margin-small-top"
+             style="height:200px; width:auto; object-fit:cover;">
+    {% else %}
+        <img id="imagePreview"
+             src=""
+             class="uk-border-rounded uk-margin-small-top"
+             style="height:200px; display:none;">
+        <p id="noImageText" class="uk-text-muted">No image uploaded</p>
+    {% endif %}
+</div>
+
+<!-- CHANGE IMAGE -->
+<div class="uk-margin">
+    <label class="uk-form-label">Change Image</label>
+    <div class="uk-form-controls">
+        <input class="uk-input" 
+               type="file" 
+               name="image"
+               accept="image/*"
+               onchange="previewImage(event)">
+    </div>
+</div>
+
+
+        <!-- BUTTONS -->
+        <div class="uk-margin-top uk-flex uk-flex-between">
+
+            <a href="{% url 'adpanel:my_items' %}" 
+               class="uk-button uk-button-default">
+                Cancel
+            </a>
+
+            <button type="submit" 
+                    class="uk-button uk-button-primary">
+                Update Item
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+<script>
+function previewImage(event) {
+    const input = event.target;
+    const preview = document.getElementById('imagePreview');
+    const noImageText = document.getElementById('noImageText');
+
+    if (input.files && input.files[0]) {
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+            preview.src = e.target.result;
+            preview.style.display = "block";
+            if (noImageText) {
+                noImageText.style.display = "none";
+            }
+        };
+
+        reader.readAsDataURL(input.files[0]);
+    }
+}
+</script>
+
+{% endblock %}

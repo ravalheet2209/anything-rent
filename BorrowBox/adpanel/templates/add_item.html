@@ -1,0 +1,50 @@
+{% extends "base_dashboard.html" %}
+
+{% block page_title %}Add Item{% endblock %}
+
+{% block content %}
+
+<div class="uk-card uk-card-default uk-card-body uk-border-rounded">
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <div class="uk-margin">
+        <input class="uk-input" type="text" name="title" placeholder="Title" required>
+    </div>
+
+    <div class="uk-margin">
+        <textarea class="uk-textarea" name="description" placeholder="Description" required></textarea>
+    </div>
+
+    <div class="uk-margin">
+        <select class="uk-select" name="category" required>
+            <option value="">Select Category</option>
+            {% for category in categories %}
+            <option value="{{ category.id }}">{{ category.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="uk-grid-small" uk-grid>
+        <div class="uk-width-1-2">
+            <input class="uk-input" type="number" step="1" name="price_per_day" placeholder="Price Per Day" required>
+        </div>
+        <div class="uk-width-1-2">
+            <input class="uk-input" type="text" name="location" placeholder="Location" required>
+        </div>
+    </div>
+
+    <div class="uk-margin">
+        <input class="uk-input" type="file" name="image" required>
+    </div>
+
+    <button class="uk-button uk-button-primary uk-margin-top">
+        Save Item
+    </button>
+
+</form>
+
+</div>
+
+{% endblock %}
